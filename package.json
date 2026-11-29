@@ -22,8 +22,8 @@
     "secrets:push": "node scripts/push-secrets.ts"
   },
   "dependencies": {
-    "hono": "^4.13.21",
-    "lucide-react": "^1.78.0",
+    "hono": "^4.13.22",
+    "lucide-react": "^1.81.0",
     "react": "^19.3.1",
     "react-aria-components": "^1.22.1",
     "react-dom": "^19.3.1",
@@ -32,15 +32,15 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "^3.1175.0",
+    "@aws-sdk/client-s3": "^3.1178.0",
     "@mdx-js/rollup": "^3.1.1",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@void/react": "1.11.0",
     "@wooorm/starry-night": "^3.11.0",
@@ -64,7 +64,7 @@
     "vite-plus": "catalog:",
     "void": "1.11.0",
     "webmcp-types": "^0.2.0",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.168.0"
   },
   "packageManager": "pnpm@12.23.0"
 }
