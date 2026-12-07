@@ -2,12 +2,12 @@ import { Suspense, use } from "react";
 
 import { Article, articleComponents } from "#/components/article/Article";
 import { ArticleFooter } from "#/components/ArticleFooter";
+import { ArticleToc } from "#/components/article/ArticleToc";
+import { PostViews } from "#/components/PostViews";
 import { RouterLink } from "#/components/ui";
 import { categoryBySlug } from "#/data/navigation";
 import { formatDate } from "#/lib/date";
 import { getLoadedArticle, loadArticle } from "#/lib/posts/article-modules";
-import ArticleToc from "../../src/islands/ArticleToc";
-import PostViews from "../../src/islands/PostViews";
 import type { Props } from "./[slug].server";
 
 function LazyArticleBody({ slug }: { slug: string }) {

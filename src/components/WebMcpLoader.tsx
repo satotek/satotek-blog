@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 // WebMCP が有効なブラウザでだけ専用コードを読む。
-export default function WebMcpIsland() {
+export function WebMcpLoader() {
   useEffect(() => {
     try {
       if (!document.modelContext) return;

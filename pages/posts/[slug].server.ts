@@ -5,7 +5,6 @@ import type { PageParams } from "void/routes";
 import type { TocItem } from "#/core/posts/types";
 import { createPageHead, generatedPostOgImageUrl, withSiteName } from "#/lib/site";
 import { listPostSummaries } from "#/lib/posts/post-summaries";
-import { sharePage } from "../../src/page-context";
 import { relatedPosts } from "../../src/posts";
 
 type ArticleMetaModule = {
@@ -23,7 +22,6 @@ export async function getPrerenderPaths(): Promise<PageParams<"/posts/[slug]">[]
 }
 
 export const loader = defineHandler((c) => {
-  sharePage(c);
   const { slug } = c.req.param() as PageParams<"/posts/[slug]">;
   const posts = listPostSummaries();
   const post = posts.find((summary) => summary.slug === slug);

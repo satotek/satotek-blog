@@ -4,7 +4,6 @@ import type { PageParams } from "void/routes";
 
 import { createPageHead, withSiteName } from "#/lib/site";
 import { getTags } from "#/data/navigation";
-import { sharePage } from "../../../src/page-context";
 import { getPostFilters, postRepository } from "../../../src/posts";
 import { decodeParam } from "../../../src/params";
 
@@ -15,7 +14,6 @@ export async function getPrerenderPaths(): Promise<PageParams<"/tags/[tag]">[]> 
 }
 
 export const loader = defineHandler(async (c) => {
-  sharePage(c);
   const { tag: raw } = c.req.param() as PageParams<"/tags/[tag]">;
   const tag = decodeParam(raw);
   const posts = await postRepository.list({ tag });

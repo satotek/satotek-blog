@@ -11,8 +11,8 @@ type Props = {
   tags: ComponentProps<typeof HomeSidebar>["tags"];
 };
 
-/** 人気記事と再生中の曲は表示後に API から足す。ホームで JS が要るのはこの欄だけ。 */
-export default function HomeSidebarIsland({ posts, categories, tags }: Props) {
+/** 人気記事と再生中の曲は表示後に API から足す。 */
+export function LiveHomeSidebar({ posts, categories, tags }: Props) {
   const listening = useMusicSnapshot();
   const [popularSlugs, setPopularSlugs] = useState<readonly string[]>([]);
 

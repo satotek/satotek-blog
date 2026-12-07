@@ -1,7 +1,7 @@
 import { HomeHero } from "#/components/HomeHero";
 import { PostList } from "#/components/PostList";
 import { RouterLink } from "#/components/ui";
-import HomeSidebar from "../src/islands/HomeSidebar";
+import { LiveHomeSidebar } from "#/components/LiveHomeSidebar";
 import type { Props } from "./index.server";
 
 export default function HomePage({ posts, categories, tags }: Props) {
@@ -31,7 +31,7 @@ export default function HomePage({ posts, categories, tags }: Props) {
           )}
         </section>
 
-        <HomeSidebar posts={posts} categories={categories} tags={tags} />
+        <LiveHomeSidebar posts={posts} categories={categories} tags={tags} />
       </div>
     </div>
   );

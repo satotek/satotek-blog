@@ -1,23 +1,22 @@
-import { RouterContext, useShared } from "@void/react";
+import { RouterContext } from "@void/react";
 import { Bot, Rss } from "lucide-react";
 import { useContext, type ReactNode } from "react";
 
 import { SiteNav } from "#/components/SiteNav";
 import { Link as AriaLink, RouterLink, iconButtonClass } from "#/components/ui";
-import Analytics from "../src/islands/Analytics";
-import SiteLogo from "../src/islands/SiteLogo";
-import ThemeToggle from "../src/islands/ThemeToggle";
-import WebMcp from "../src/islands/WebMcp";
+import { DeferredAnalytics } from "#/components/DeferredAnalytics";
+import { SiteLogo } from "#/components/SiteLogo";
+import { ThemeToggle } from "#/components/ThemeToggle";
+import { WebMcpLoader } from "#/components/WebMcpLoader";
 import "./styles.css";
 
 /**
  * 全ページ共通のレイアウト。クライアント遷移中もマウントを維持し、
- * ナビの選択位置は Void Router の現在パス（未接続の island ページでは shared）から決める。
+ * ナビの選択位置は Void Router の現在パスから決める。
  */
 export default function Layout({ children }: { children: ReactNode }) {
-  const shared = useShared();
   const router = useContext(RouterContext);
-  const path = router?.path ?? shared?.path ?? "";
+  const path = router?.path ?? "";
 
   return (
     <>
@@ -40,7 +39,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               >
                 <Bot className="size-5" aria-hidden="true" />
               </AriaLink>
-              <ThemeToggle />
+              <ThemeToggle className="inline-flex" />
             </div>
           </div>
           <div className="hidden sm:block">
@@ -62,8 +61,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       </footer>
 
       <SiteNav variant="dock" path={path} />
-      <Analytics />
-      <WebMcp />
+      <DeferredAnalytics />
+      <WebMcpLoader />
     </>
   );
 }

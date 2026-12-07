@@ -1,5 +1,5 @@
-import Music from "../src/islands/Music";
+import { LiveListeningPage } from "#/components/listening/LiveListeningPage";
 
 export default function MusicPage() {
-  return <Music />;
+  return <LiveListeningPage />;
 }

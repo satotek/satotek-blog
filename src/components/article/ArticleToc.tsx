@@ -5,11 +5,10 @@ import { useToc } from "#/components/article/useToc";
 import type { TocItem } from "#/core/posts/types";
 
 /**
- * 記事の目次。見出しの追従と開閉に JS が要るので island にする。
- * 本文は island の外（静的 HTML）にあるため、ref は id で本文を指す。
+ * 記事の目次。モバイルとデスクトップで別の場所に置くので、本文は ref ではなく id で指す。
  * デスクトップの開閉は周りのグリッド幅も変えるので、外側の要素のクラスをここから切り替える。
  */
-export default function ArticleTocIsland({
+export function ArticleToc({
   items,
   variant,
 }: {
