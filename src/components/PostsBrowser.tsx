@@ -6,8 +6,8 @@ import { PostList } from "#/components/PostList";
 import { PostSearchField, PostSearchResults, usePostSearch } from "#/components/PostSearch";
 import type { PostFilters as PostFiltersData } from "#/data/navigation";
 
-/** 検索中は絞り込みと一覧を結果に差し替えるので、3つをまとめて1つの island にする。 */
-export default function PostsBrowser({
+/** 検索中は絞り込みと一覧を結果に差し替えるので、3つをまとめて状態を共有する。 */
+export function PostsBrowser({
   posts,
   filters,
 }: {

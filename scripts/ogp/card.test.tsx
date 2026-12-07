@@ -31,7 +31,7 @@ describe("OGP card", () => {
   test("keeps every element inside the image", async () => {
     const nodes = await layout({
       category: "tech",
-      tags: ["Cloudflare Workers", "TypeScript", "TanStack Start", "Vite Plus Migration"],
+      tags: ["Cloudflare Workers", "TypeScript", "Hono Framework", "Vite Plus Migration"],
       title: "A title long enough to wrap onto a second line of the card",
     });
 

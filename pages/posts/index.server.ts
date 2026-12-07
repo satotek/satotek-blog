@@ -1,13 +1,11 @@
 import { defineHandler, defineHead, type InferProps } from "void";
 
 import { createPageHead, withSiteName } from "#/lib/site";
-import { sharePage } from "../../src/page-context";
 import { getPostFilters, postRepository } from "../../src/posts";
 
 export type Props = InferProps<typeof loader>;
 
-export const loader = defineHandler(async (c) => {
-  sharePage(c);
+export const loader = defineHandler(async () => {
   const [posts, filters] = await Promise.all([postRepository.list(), getPostFilters()]);
   return { posts, filters };
 });

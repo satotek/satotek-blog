@@ -181,18 +181,9 @@ pnpm run deploy
 
 `pnpm run deploy` は、記事サマリの生成、Vite+のチェック、テスト、ビルドのあと、`void deploy` で Worker `satotek` を更新します。Void はアップロード後に新しい版の応答を確かめてから切り替えます。
 
-### TanStack Start・Elysia 版からの移行
-
-旧構成はサイト Worker `satotek`（TanStack Start、`cf deploy`）と、`satotek.dev/api/*` を受ける API Worker `satotek-api`（Elysia）の2つでした。切り替えるときは次の順に進めます。
-
-1. `pnpm run secrets:push` で、`satotek-api` に登録していた `GA4_PROPERTY_ID`、`GA4_CLIENT_EMAIL`、`GA4_PRIVATE_KEY`、`LASTFM_API_KEY`、`GITHUB_TOKEN` を Worker `satotek` に登録する。
-2. `void deploy --platform cloudflare` でデプロイする。既存の `satotek` は Void 製ではないため、紐付けの確認が出たら内容を読んでから進める。
-3. `satotek.dev/api/*` のルートを `satotek-api` から外す。残っていると、`/api/*` が新しい Worker まで届かない。
-4. 動作を確かめたら `satotek-api` を削除する。
+ふだんは手で実行しなくても、main への push で Cloudflare の Workers Builds が `void deploy` を実行します。ほかのブランチでは、ビルドが通るかだけを確かめます。ビルド設定は `cf builds workers get` / `edit` で見たり変えたりできます。
 
 APIキー、秘密鍵、サービスアカウント認証情報などは、平文でリポジトリへ追加しないでください。`secrets.sops.env` に暗号化して置きます。
-
-旧サイトで使っていたリアクション・PV用のD1は、新アプリケーションからは参照していません。このリポジトリのデプロイ処理にD1データベースを削除する操作は含まれていません。
 
 ## 検証
 
@@ -205,11 +196,11 @@ pnpm run preview
 
 `pnpm run check` は記事サマリの生成と、Vite+によるリポジトリ全体のフォーマット・Lint・TypeScriptの型検査を実行します。`pnpm run test` は Vite+ のテストランナー（`vite-plus/test`）で一度だけテストを実行します。`pnpm run dev` は起動時に記事サマリを生成してから開発サーバーを起動し、起動後も `src/content/posts/*/index.mdx` の変更を検知して再生成・ブラウザ更新を行います。OGP画像の生成は `pnpm run generate-ogp:all` で個別に実行します。
 
-依存関係は Dependabot が毎週更新 PR を作ります（`.github/dependabot.yml`）。パッチ・マイナー更新は1本の PR にまとめ、描画結果が変わり得る `satori` と Vite+ の catalog は個別の PR にします。pnpm のバージョンは `package.json` の `packageManager`、Node.js のバージョンは `.node-version` で指定し、CI もそこから読みます。ローカルの pnpm と Node.js は Nix で入れているため、上げるときは nixpkgs の版と揃えてください。
+依存関係は Dependabot が毎週更新 PR を作ります（`.github/dependabot.yml`）。パッチ・マイナー更新は1本の PR にまとめ、描画結果が変わり得る `satori` と Vite+ の catalog は個別の PR にします。pnpm のバージョンは `package.json` の `packageManager`、Node.js のバージョンは `.node-version` で指定し、CI もそこから読みます。Node.js は `flake.nix` の devShell からも入るので、`.node-version` を上げるときは nixpkgs 側の版も確かめてください。pnpm は `packageManager` の版へ自動で切り替わります。
 
 `pnpm install` 時の `prepare`（`vp config`）で `.vite-hooks/` の Git フックが設定されます。コミット時には pre-commit フックが `vp staged` を実行し、ステージした JS/TS ファイルへ `vp check --fix` をかけます。
 
-### WebMCP PoC
+### WebMCP
 
 対応ブラウザでは、次のWebMCPツールを共通ルートから登録します。
 
@@ -244,7 +235,6 @@ src/
 │   └── .generated/         ビルド時に生成する一覧用サマリ
 ├── core/                   記事の検索・型、音楽・GitHub・GA4 の型など。React にも Worker にも依存しない
 ├── data/                   ナビゲーションとカテゴリ・タグの集計
-├── islands/                ブラウザの API や状態を使う部品（island 構成だった頃の名残の置き場所）
 ├── lib/
 │   └── posts/              PostRepositoryとMDXソースの読み込み
 ├── server/                 RSS、サイトマップ、robotsなどのレスポンス生成

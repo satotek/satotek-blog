@@ -1,6 +1,5 @@
-import { ProfileDetails } from "#/components/ProfileContent";
-import GithubActivity from "../src/islands/GithubActivity";
-import ProfileHero from "../src/islands/ProfileHero";
+import { GithubActivity } from "#/components/GithubActivity";
+import { ProfileDetails, ProfileHero } from "#/components/ProfileContent";
 
 export default function ProfilePage() {
   return (

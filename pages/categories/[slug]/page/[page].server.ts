@@ -5,7 +5,6 @@ import type { PageParams } from "void/routes";
 import { createPageHead, withSiteName } from "#/lib/site";
 import { categoryBySlug, categories } from "#/data/navigation";
 import { parsePage } from "#/lib/pagination";
-import { sharePage } from "../../../../src/page-context";
 import { extraPages, getPostFilters, postRepository } from "../../../../src/posts";
 
 export type Props = InferProps<typeof loader>;
@@ -23,7 +22,6 @@ export async function getPrerenderPaths(): Promise<PageParams<"/categories/[slug
 }
 
 export const loader = defineHandler(async (c) => {
-  sharePage(c);
   const { slug, page: raw } = c.req.param() as PageParams<"/categories/[slug]/page/[page]">;
   const category = categoryBySlug(slug);
   const page = parsePage(String(raw));
