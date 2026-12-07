@@ -1,6 +1,6 @@
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
-  vite-plus: 1.7.0
+  vite-plus: 1.9.0
 
 # Void や Tailwind の Vite プラグインが要求する vite も
 # vite-plus の同梱版に揃え、Vite が二重に入らないようにする。
