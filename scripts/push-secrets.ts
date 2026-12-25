@@ -38,7 +38,7 @@ try {
   writeFileSync(file, JSON.stringify(secrets), { mode: 0o600 });
   const result = spawnSync(
     "cf",
-    ["workers", "secrets", "bulk-edit", "--worker", WORKER, "--secrets", `@${file}`, "--quiet"],
+    ["workers", "secrets", "bulk-edit", "--worker", WORKER, "--secrets:file", file, "--quiet"],
     {
       // void cloudflare login と同じく、cf の認証は OS のキーチェーンから読む。
       env: { ...process.env, CLOUDFLARE_AUTH_USE_KEYRING: "true" },
